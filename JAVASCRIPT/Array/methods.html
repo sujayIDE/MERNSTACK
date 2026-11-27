@@ -1,0 +1,26 @@
+<script>
+    let sales=[32000,50000,45000,80000,67000];
+
+    console.log(sales)
+    console.log(sales.toString())
+    console.log(sales.join("-->"))
+    console.log(sales.slice(0,2))
+    console.log(sales.filter((value)=>value>45000))
+    console.log(sales.find((value)=>value<45000))
+    sales.map((value)=>{
+        return document.write(`<li>${value}</li>`)
+    })
+
+
+    //for in
+    for(var property in sales)
+    {
+        document.write(`[${property}] ${sales[property]} <br>`)
+    }
+
+    //for of
+    for(var value of sales)
+    {
+        document.write(value +`<br>`)
+    }
+</script>

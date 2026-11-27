@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function deleteClick()
+        {
+            let res=confirm("give confirmation")
+
+            let para=document.querySelector("p");
+
+            if(res==true){
+               para.innerText="record deleted"
+            }else{
+                para.innerText="some error"
+            }    
+        }
+    </script>
+</head>
+<body>
+    <button onclick="deleteClick()">Delete</button>
+    <p></p>
+</body>
+</html>

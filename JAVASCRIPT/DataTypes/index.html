@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    age : <input type="text" id="txtage"> <input onclick="submitClick()" type="button" value="submit">
+
+
+    <script>
+        function submitClick(){
+            var age=parseInt(document.getElementById("txtage").value);
+            document.write("next year your age is : "+(age+1));
+        }
+    </script>
+</body>
+</html>
