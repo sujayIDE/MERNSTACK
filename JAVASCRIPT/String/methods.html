@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   Email: <input type="email" name="email" id="email">
+  <p id="msg"></p>
+   <button onclick="handleEmail()">Submit</button>
+
+   <!-- ============================================= -->
+
+   <h3>Payment details</h3>
+   <dl>
+    <dt>Card Number</dt>
+    <dd>
+        <input type="text" name="" id="txtCard" onkeyup="verifyCard()">
+        <img src="" alt="" width="80" height="40" id="pic">
+    </dd>
+    <dt>Email</dt>
+    <dd><input type="email" name="" id="txtEmail" onkeyup="verifyEmailAddress()">
+    <p id="msg"></p>                                                                                                                                                                                                                        
+    </dd>
+   </dl>
+
+   <script>
+   function handleEmail()
+   {
+     var email=document.getElementById("email").value
+    var msg=document.getElementById("msg")
+    if(email.indexOf("@")==-1)
+   {
+    msg.innerHTML="Email is invalid"
+   }else{
+   msg.innerHTML="Email is valid"
+   }
+   }
+
+
+   function verifyCard()
+   {
+    var cardNumber=document.getElementById("txtCard").value
+    var pic=document.getElementById("pic")
+    var email=document.getElementById("txtEmail")
+    if(cardNumber.startsWith("4444")){
+        pic.src="./visa.jpg"
+    }else if(cardNumber.startsWith("8888"))
+    {
+        pic.src="./rupay.jpg"
+    }else{
+        pic.src=""
+        pic.alt="Invalid"
+    }
+   }
+
+
+   function verifyEmailAddress(){
+    var email=document.getElementById("txtEmail").value
+    var msg=document.getElementById("msg")
+    if(email.endsWith("gmail.com"))
+   {
+    msg.innerHTML="it is valid"
+   }else{
+    msg.innerHTML="It is Invalid"
+   }
+   }
+   </script>
+</body>
+</html>

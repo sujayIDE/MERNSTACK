@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    Name : <input type="text" name="" id="txtName" /> Email :
+    <input type="email" name="" id="txtEmail" />
+    City :
+    <select name="" id="txtCity">
+      <option value="" disabled>Select</option>
+      <option value="Kolhapur">Kolhapur</option>
+      <option value="Pune">Pune</option>
+    </select>
+    Gender :
+    <div>
+      <input type="radio" name="gender" id="txtRadio" value="Male" /> Male
+      <input type="radio" name="gender" id="txtRadio" value="Female" /> Female
+    </div>
+
+    <button onclick="submitForm()">Submit</button>
+
+    <div>
+      <p id="lblName"></p>
+      <p id="lblEmail"></p>
+      <p id="lblCity"></p>
+      <p id="lblGender"></p>
+    </div>
+
+    <script>
+     function submitForm() {
+    document.getElementById("lblName").innerHTML =
+        document.getElementById("txtName").value;
+
+    document.getElementById("lblEmail").innerHTML =
+        document.getElementById("txtEmail").value;
+
+    document.getElementById("lblCity").innerHTML =
+        document.getElementById("txtCity").value;
+
+    let gender = document.querySelector('input[name="gender"]:checked');
+
+    document.getElementById("lblGender").innerHTML =
+        gender ? gender.value : "Please select gender";
+}
+    </script>
+  </body>
+</html>
