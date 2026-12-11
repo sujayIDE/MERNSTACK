@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+   function loadClick()
+   {
+     var categories=["All","Electronics","Footwear"];
+    for(var cat of categories){
+        var li=document.createElement("li")
+        li.innerHTML=cat;
+        document.querySelector("ol").appendChild(li);
+
+        var option=document.createElement("option");
+        option.text=cat;
+        option.value=cat;
+        document.querySelector("select").appendChild(option);
+
+        var tr=document.createElement("tr");
+        var td=document.createElement("td");
+        td.innerHTML=cat;
+        tr.appendChild(td);
+        document.querySelector("tbody").appendChild(tr);
+    }
+   }
+</script>
+<body>
+    <button onclick="loadClick()">Load Categories</button>
+    <h2>Categories</h2>
+    <ol>
+
+    </ol>
+
+    <h2>Select categories</h2>
+    <select>
+
+    </select>
+
+    <h2>Categories</h2>
+    <table border="1" width="300">
+        <thead>
+            <tr>
+                <th>Categories</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</body>
+</html>

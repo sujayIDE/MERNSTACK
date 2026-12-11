@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dynamic element</title>
+    <script>
+        function createClick()
+        {
+            var pic=document.createElement("img")
+            pic.width="100"
+            pic.height="100"
+            pic.border="2"
+            pic.src="../String/visa.jpg"
+
+            document.querySelector("div").appendChild(pic)
+        }
+    </script>
 </head>
 <body>
-    
+    <button onclick="createClick()">Create image</button>
+    <div>
+
+    </div>
 </body>
 </html>

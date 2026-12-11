@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <script>
+    var categories = ["All", "Electronics", "Footwear"];
+    function loadData() {
+        categories.sort();
+      document.querySelector("select").innerHTML = "";
+      for (var cat of categories) {
+        var option = document.createElement("option");
+        option.text = cat;
+        option.value = cat;
+        document.querySelector("select").appendChild(option);
+      }
+    }
+
+    function bodyLoad() {
+      loadData();
+    }
+
+    function addCategory() {
+      var input = document.querySelector("input").value;
+
+      if (categories.indexOf(input) == -1) {
+        categories.push(input);
+        loadData();
+        alert("New Category added successfully");
+        document.querySelector("input").value="";
+      }else{
+        alert(`${input} category already present`)
+      }
+    }
+
+    function removeCategory() {
+      var categoryName = document.getElementById("lstCategories").value;
+      var index = categories.indexOf(categoryName);
+      var confirmation = confirm("are you sure! you want remove");
+      if (confirmation == true) {
+        categories.splice(index, 1);
+        loadData();
+      }
+    }
+  </script>
+  <body onload="bodyLoad()">
+    <div>
+      Add new category: <input type="text" name="" id="" /><br />
+      <button onclick="addCategory()">Add</button>
+    </div>
+    <h2>Categories</h2>
+    <select id="lstCategories"></select>
+
+    <button onclick="removeCategory()">Remove Category</button>
+  </body>
+</html>
